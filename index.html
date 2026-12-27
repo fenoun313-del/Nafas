@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نفسِ شکوفه</title>
+<meta name="claude:search" content="A Persian breathing exercise: a soft pink circle grows for a 4 second inhale and shrinks for a 6 second exhale, with no breath holding. White background with watercolor blossoms.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffafb;--ink:#7a3b55;--soft:#f9c9d8;--rose:#e9779c;--leaf:#a9c9a4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a1b23;--ink:#ffdbe6;--soft:#8c4a63;--rose:#f092b1;--leaf:#6f9470}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a1b23;--ink:#ffdbe6;--soft:#8c4a63;--rose:#f092b1;--leaf:#6f9470}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px;min-height:540px}
+h1{font:400 2.4rem Lalezar,Tahoma,sans-serif;margin:0;z-index:1}
+p{margin:0;z-index:1;max-width:30ch;line-height:1.8}
+.f{position:fixed;width:230px;pointer-events:none;opacity:.85}
+.a{top:-30px;right:-50px}.b{bottom:-30px;left:-50px;transform:rotate(180deg)}
+.stage{position:relative;width:min(72vw,300px);aspect-ratio:1;display:grid;place-items:center;z-index:1}
+.ring{position:absolute;inset:0;border:2px dashed var(--soft);border-radius:50%}
+#c{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff6 0,var(--soft) 45%,var(--rose) 100%);transform:scale(.5);box-shadow:0 0 45px var(--soft)}
+.t{position:relative;color:#4d1f33;background:#fffc;border-radius:50%;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#w{font:400 1.7rem Lalezar,Tahoma,sans-serif}#n{font-size:1.3rem;font-weight:600}
+button{font:600 1.1rem Vazirmatn,Tahoma,sans-serif;background:var(--rose);color:#3d1426;border:0;border-radius:40px;padding:12px 46px;cursor:pointer;z-index:1}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+small{z-index:1;max-width:34ch;line-height:1.8}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f9c9d8">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true">
+ <filter id="wc"><feTurbulence baseFrequency=".04" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter>
+ <g id="fl"><g fill="#f4a9c0" opacity=".65"><ellipse cy="-17" rx="12" ry="18"/><ellipse cy="-17" rx="12" ry="18" transform="rotate(72)"/><ellipse cy="-17" rx="12" ry="18" transform="rotate(144)"/><ellipse cy="-17" rx="12" ry="18" transform="rotate(216)"/><ellipse cy="-17" rx="12" ry="18" transform="rotate(288)"/></g><circle r="7" fill="#d9608a" opacity=".7"/><circle r="3" fill="#f7d77a"/></g>
+ <g id="br"><g filter="url(#wc)"><path d="M230 25C170 45 150 90 70 105M160 68C150 110 165 130 150 165" fill="none" stroke="#9a6b64" stroke-width="4" stroke-linecap="round" opacity=".55"/><g style="fill:var(--leaf)" opacity=".7"><ellipse cx="120" cy="75" rx="20" ry="8" transform="rotate(35 120 75)"/><ellipse cx="180" cy="110" rx="20" ry="8" transform="rotate(-30 180 110)"/></g><use href="#fl" x="170" y="55"/><use href="#fl" transform="translate(80 105) scale(.8)"/><use href="#fl" transform="translate(152 158) scale(.65)"/><circle cx="55" cy="122" r="6" fill="#ee8fac" opacity=".7"/></g></g>
+</svg>
+<svg class="f a" viewBox="0 0 230 190" aria-hidden="true"><use href="#br"/></svg>
+<svg class="f b" viewBox="0 0 230 190" aria-hidden="true"><use href="#br"/></svg>
+<h1>نفسِ شکوفه</h1>
+<p>شونه‌ها شل. از بینی دم بگیر، از دهن آروم بازدم کن. نفست رو حبس نکن.</p>
+<div class="stage"><div class="ring"></div><div id="c"></div><div class="t"><span id="w" aria-live="polite">آماده‌ای؟</span><span id="n"></span></div></div>
+<button id="b">شروع</button>
+<p id="left">تمرین ۵ دقیقه‌ست.</p>
+<small>اگه سرگیجه یا گزگز داشتی، وایسا و عادی نفس بکش. با درد سینه، حالت غش یا تنگی نفسِ رو به بدتر شدن، با ۱۱۵ تماس بگیر.</small>
+<script>
+const c=document.getElementById('c'),w=document.getElementById('w'),n=document.getElementById('n'),b=document.getElementById('b'),left=document.getElementById('left');
+const fa=x=>x.toLocaleString('fa-IR'),TOTAL=300;let start=null,raf,last;
+const ease=x=>(1-Math.cos(Math.PI*x))/2;
+function frame(){
+ const s=(performance.now()-start)/1000,p=s%10,inh=p<4;
+ if(s>=TOTAL){stop('آفرین');return}
+ c.style.transform='scale('+(.5+.5*(inh?ease(p/4):1-ease((p-4)/6)))+')';
+ const word=inh?'دم':'بازدم';if(word!==last){w.textContent=last=word}
+ n.textContent=fa(Math.ceil(inh?4-p:10-p));
+ const r=Math.ceil(TOTAL-s);left.textContent='مونده: '+fa(Math.floor(r/60))+' دقیقه و '+fa(r%60)+' ثانیه';
+ raf=requestAnimationFrame(frame)}
+function stop(msg){cancelAnimationFrame(raf);start=null;last='';w.textContent=msg;n.textContent='';b.textContent='شروع';c.style.transform='scale(.5)';left.textContent='تمرین ۵ دقیقه‌ست.'}
+b.onclick=()=>{if(start===null){start=performance.now();b.textContent='توقف';frame()}else stop('آماده‌ای؟')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

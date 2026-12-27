@@ -1,0 +1,1 @@
+{"name": "نفسِ شکوفه", "short_name": "شکوفه", "lang": "fa", "dir": "rtl", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#fffafb", "theme_color": "#f9c9d8", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
